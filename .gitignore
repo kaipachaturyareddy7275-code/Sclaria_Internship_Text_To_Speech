@@ -14,3 +14,7 @@ build/
 .vite/
 *.log
 "@ | Out-File -Encoding utf8 .gitignore
+
+# Generated audio files
+*.wav
+outputs/
