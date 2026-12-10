@@ -13,7 +13,9 @@ import jwt from "jsonwebtoken";
 dotenv.config();
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
+const TTS_SERVICE_URL =
+    process.env.TTS_SERVICE_URL || "http://127.0.0.1:8001";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -261,7 +263,7 @@ app.post("/generate", async (req, res) => {
         }
 
         const response = await fetch(
-            "http://127.0.0.1:8001/generate",
+            `${TTS_SERVICE_URL}/generate`,
             {
                 method: "POST",
                 headers: {
