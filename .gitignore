@@ -1,0 +1,16 @@
+@"
+node_modules/
+client/node_modules/
+server/node_modules/
+tts-env/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+dist/
+build/
+.vite/
+*.log
+"@ | Out-File -Encoding utf8 .gitignore
