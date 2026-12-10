@@ -283,11 +283,55 @@ Planned screenshots:
 4. Generated audio playback.
 5. Speech history section.
 
-## Live Demo
+## Deployment
 
-**Deployment URL:** Coming soon.
+VocalEase is deployed using a hybrid deployment setup.
 
-**Demonstration Video:** Coming soon.
+### Live Application
+
+- **Frontend:** [VocalEase](https://sclaria-internship-text-to-speech.vercel.app/)
+- **Frontend Hosting:** Vercel
+- **Backend Access:** Cloudflare Quick Tunnel
+- **Database:** MongoDB Atlas
+
+### Deployment Architecture
+
+- The React + Vite frontend is deployed on Vercel.
+- The Node.js + Express backend runs locally on the development machine.
+- The Python FastAPI text-to-speech service runs locally and handles speech generation.
+- Cloudflare Quick Tunnel provides public access to the Express backend.
+- MongoDB Atlas stores user accounts and speech history.
+
+### Running the Backend
+
+Start the Python TTS service:
+
+```bash
+python -m uvicorn server.tts_api:app --host 127.0.0.1 --port 8001
+```
+
+Start the Express backend:
+
+```bash
+cd server
+npm start
+```
+
+Expose the Express backend using Cloudflare Quick Tunnel:
+
+```bash
+cloudflared tunnel --url http://localhost:5000
+```
+
+Configure the generated tunnel URL as the `VITE_API_URL` environment variable in Vercel and redeploy the frontend when the URL changes.
+
+### Deployment Notes
+
+- The backend services must remain running on the host machine for the live application to work.
+- The host machine must remain powered on and connected to the internet.
+- Cloudflare Quick Tunnel generates a temporary URL that may change when restarted.
+- This deployment is intended as a free demonstration setup, not permanent 24/7 backend hosting.
+
 
 ## Future Improvements
 
