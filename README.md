@@ -6,6 +6,7 @@ VocalEase is a full-stack text-to-speech application that converts written text 
 
 The application combines a React frontend, Node.js and Express backend, Python-based text-to-speech service, and MongoDB for data storage.
 
+Demonstration : https://drive.google.com/file/d/1o8Gsdhwqvwv60hwBSNRYjegj3-8fSuVd/view?usp=drive_link
 ## Features
 
 ### Text-to-Speech Generation
@@ -270,18 +271,6 @@ http://127.0.0.1:8001/docs
 - Sensitive configuration values are stored in environment variables.
 - Protected operations should verify the authenticated user.
 - User-specific history should only be accessible to its owner.
-
-## Screenshots
-
-Application screenshots will be added here.
-
-Planned screenshots:
-
-1. Login and registration page.
-2. Main speech generation interface.
-3. Voice and language selection.
-4. Generated audio playback.
-5. Speech history section.
 
 ## Deployment
 
